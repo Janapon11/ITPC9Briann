@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive WIT Logo</title>
+</head>
+<body style="margin:0; padding:0; display:flex; justify-content:center; align-items:center; height:100vh; background:#f2f2f2; font-family:Arial, sans-serif; overflow:hidden;">
+
+  <!-- Square Container -->
+  <div id="square" style="
+      width:300px;
+      height:300px;
+      background:white;
+      border:3px solid #333;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      box-shadow:0 4px 10px rgba(0,0,0,0.15);
+      opacity:0;
+      transform:scale(0.8);
+      transition:opacity 1s ease, transform 1s ease;
+  ">
+
+    <!-- Circle Logo Container -->
+    <div id="circle" style="
+        width:120px;
+        height:120px;
+        border-radius:50%;
+        background:#4285f4;
+        position: relative;
+        margin-bottom:15px;
+        user-select:none;
+        cursor:grab;
+        overflow: hidden;
+        transition: transform 0.15s linear;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    ">
+
+      <!-- WIT Logo (fills the whole circle) -->
+      <img 
+        src="OIP.webp" 
+        alt="WIT Logo"
+        style="
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          pointer-events: none;
+          z-index: 0;
+        "
+      />
+
+      <!-- (Removed the WIT text so the logo is clean) -->
+
+    </div>
+
+    <!-- Center Text -->
+    <div style="text-align:center; color:#222; font-size:16px; line-height:1.4;">
+      <div>Sy 2025-2026</div>
+      <div>2nd Semester ITPC6</div>
+      <div>System Integration and Architecture</div>
+    </div>
+
+  </div>
+
+  <script>
+    // Fade + Scale Open Animation
+    window.onload = () => {
+      const square = document.getElementById("square");
+      requestAnimationFrame(() => {
+        square.style.opacity = "1";
+        square.style.transform = "scale(1)";
+      });
+    };
+
+    // Spin Logo on Drag + Snap Back
+    const circle = document.getElementById("circle");
+    let isDragging = false;
+    let startX = 0;
+    let rotation = 0;
+
+    circle.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      rotation = 0;
+      circle.style.cursor = "grabbing";
+      circle.style.transition = "none";
+    });
+
+    document.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      const deltaX = e.clientX - startX;
+      rotation += deltaX * 0.6;
+      circle.style.transform = `rotate(${rotation}deg)`;
+      startX = e.clientX;
+    });
+
+    document.addEventListener("mouseup", () => {
+      if (!isDragging) return;
+      isDragging = false;
+      circle.style.cursor = "grab";
+      circle.style.transition = "transform 0.35s ease-out";
+      circle.style.transform = "rotate(0deg)";
+    });
+
+    document.addEventListener("dragstart", (e) => e.preventDefault());
+  </script>
+</body>
+</html>
